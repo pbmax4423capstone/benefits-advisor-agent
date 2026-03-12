@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "outDir": "./dist-server"
+  },
+  "include": [
+    "server/**/*",
+    "../src/lib/scoring/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

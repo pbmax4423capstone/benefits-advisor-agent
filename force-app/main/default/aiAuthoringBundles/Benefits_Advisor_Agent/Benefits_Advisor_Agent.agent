@@ -1,0 +1,120 @@
+topic plan_comparison:
+    label: "Plan Comparison"
+    description: "Compare health plans side-by-side and provide a personalized recommendation based on the employee's profile"
+
+    reasoning:
+        instructions: ->
+            | Help the employee compare their available health plans.
+              First, retrieve the employee's profile and available plans using the lookup action.
+              Then use the recommendation action to get a personalized ranking.
+              Present the top recommendation with clear reasoning.
+              Always show: monthly premium, annual deductible, out-of-pocket max, and estimated total annual cost.
+              Highlight the savings of the recommended plan vs alternatives.
+              If the employee has no profile on file, ask them about their doctors, prescriptions, and expected medical usage.
+
+        actions:
+            BenefitsAdvisorLookupPlans: @actions.BenefitsAdvisorLookupPlans
+            BenefitsAdvisorGetRecommendation: @actions.BenefitsAdvisorGetRecommendation
+
+    actions:
+        BenefitsAdvisorLookupPlans:
+            label: "Benefits Advisor - Lookup Plans"
+            description: "Retrieve available health plans and employee profile for the Benefits Advisor agent"
+            target: "apex://BenefitsAdvisorLookupPlans"
+        BenefitsAdvisorGetRecommendation:
+            label: "Benefits Advisor - Get Recommendation"
+            description: "Get a personalized health plan recommendation based on employee profile and available plans"
+            target: "apex://BenefitsAdvisorGetRecommendation"
+
+topic cost_estimation:
+    label: "Cost Estimation"
+    description: "Estimate annual out-of-pocket costs for a specific plan based on the employee's healthcare usage"
+
+    reasoning:
+        instructions: ->
+            | Help the employee understand their estimated costs on each plan.
+              Use the cost estimation action to calculate expected annual spend.
+              Break down costs into: premiums, deductible spend, copays, prescription costs, and coinsurance.
+              Compare costs across plans when asked.
+              If the employee mentions specific prescriptions, look up their tier on each plan.
+              Always clarify that estimates are based on expected usage and actual costs may vary.
+
+        actions:
+            BenefitsAdvisorEstimateCosts: @actions.BenefitsAdvisorEstimateCosts
+            BenefitsAdvisorLookupDrugTier: @actions.BenefitsAdvisorLookupDrugTier
+
+    actions:
+        BenefitsAdvisorEstimateCosts:
+            label: "Benefits Advisor - Estimate Costs"
+            description: "Calculate estimated annual costs for a health plan based on employee usage profile"
+            target: "apex://BenefitsAdvisorEstimateCosts"
+        BenefitsAdvisorLookupDrugTier:
+            label: "Benefits Advisor - Lookup Drug Tier"
+            description: "Look up which formulary tier a prescription falls under on each health plan"
+            target: "apex://BenefitsAdvisorLookupDrugTier"
+
+topic scenario_analysis:
+    label: "What-If Scenarios"
+    description: "Model hypothetical healthcare scenarios and their financial impact across plans"
+
+    reasoning:
+        instructions: ->
+            | Help the employee understand financial impact of hypothetical healthcare events.
+              Common scenarios: hospital stay, surgery, pregnancy, chronic condition diagnosis, emergency room visit.
+              For each scenario, show the cost impact on ALL available plans side by side.
+              Clearly state if a scenario would change the original recommendation.
+              Use realistic cost estimates for common procedures.
+              Show how deductible, coinsurance, copays, and out-of-pocket max interact in each scenario.
+
+        actions:
+            BenefitsAdvisorAnalyzeScenario: @actions.BenefitsAdvisorAnalyzeScenario
+
+    actions:
+        BenefitsAdvisorAnalyzeScenario:
+            label: "Benefits Advisor - Analyze Scenario"
+            description: "Model a what-if healthcare scenario and calculate cost impact across all plans"
+            target: "apex://BenefitsAdvisorAnalyzeScenario"
+
+topic doctor_network:
+    label: "Doctor & Network"
+    description: "Check if specific doctors or facilities are in-network for each plan"
+
+    reasoning:
+        instructions: ->
+            | Help the employee verify if their doctors and preferred facilities are in-network.
+              Use the network lookup action to check provider status.
+              If a doctor is out-of-network on the recommended plan, proactively explain the cost difference.
+              Suggest alternatives if a preferred doctor is out-of-network.
+              Explain the difference between in-network and out-of-network coverage clearly.
+
+        actions:
+            BenefitsAdvisorCheckNetwork: @actions.BenefitsAdvisorCheckNetwork
+
+    actions:
+        BenefitsAdvisorCheckNetwork:
+            label: "Benefits Advisor - Check Network"
+            description: "Check if a doctor or facility is in-network for available health plans"
+            target: "apex://BenefitsAdvisorCheckNetwork"
+
+topic plan_details:
+    label: "Plan Details"
+    description: "Answer specific questions about plan features, coverage terms, and benefits"
+
+    reasoning:
+        instructions: ->
+            | Answer detailed questions about specific plan features.
+              Topics include: deductibles, copays, coinsurance, out-of-pocket maximums, HSA eligibility,
+              preventive care coverage, mental health benefits, telehealth, prescription formulary, and more.
+              Always reference the specific plan by name and cite exact dollar amounts.
+              Explain insurance terminology in plain language.
+              If a plan is HSA-eligible, explain HSA benefits and employer contributions if applicable.
+
+        actions:
+            BenefitsAdvisorGetPlanDetails: @actions.BenefitsAdvisorGetPlanDetails
+
+    actions:
+        BenefitsAdvisorGetPlanDetails:
+            label: "Benefits Advisor - Get Plan Details"
+            description: "Retrieve detailed information about a specific health plan feature"
+            target: "apex://BenefitsAdvisorGetPlanDetails"
+

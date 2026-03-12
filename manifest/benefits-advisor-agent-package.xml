@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>BenefitsAdvisorService</members>
+        <members>BenefitsAdvisorLookupPlans</members>
+        <members>BenefitsAdvisorGetRecommendation</members>
+        <members>BenefitsAdvisorEstimateCosts</members>
+        <members>BenefitsAdvisorAnalyzeScenario</members>
+        <members>BenefitsAdvisorChat</members>
+        <members>BenefitsAdvisorCheckNetwork</members>
+        <members>BenefitsAdvisorGetPlanDetails</members>
+        <members>BenefitsAdvisorLookupDrugTier</members>
+        <members>BenefitsAdvisorServiceTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>Benefits_Advisor_API</members>
+        <name>ExternalCredential</name>
+    </types>
+    <types>
+        <members>Benefits_Advisor_API</members>
+        <name>NamedCredential</name>
+    </types>
+    <types>
+        <members>Benefits_Advisor_Agent</members>
+        <name>AiAuthoringBundle</name>
+    </types>
+    <version>62.0</version>
+</Package>
